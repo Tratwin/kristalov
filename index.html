@@ -528,10 +528,10 @@ const originalDialogues={"3":{"title":"Nádraží Křišťálov","turns":[["Vypr
 const originalIntroScenes={2:3,7:8,8:9,9:10,10:11,11:12,12:13,14:15,15:16,16:17,17:18};
 const originalChoiceResponses={
  '3':[
-  [['Josef','„I mě těší, pane redaktore. Dovolte, vezmu Vám zavazadla. Vůz stojí hned před nádražím.“']],
-  [['Josef','„Asi čtvrt hodiny. Cesta vede přes náměstí a potom vzhůru k vile na svahu nad městem.“']],
-  [['Josef','„Už několik let. Starám se o automobily a všelijaké opravy. Odjakživa mě zajímaly stroje.“']],
-  [['Josef','„Klidné horské město. Všechno se tu točí kolem sklárny Winterových; málokterá zdejší rodina s ní nemá něco společného.“']]
+  [['Josef','„I mě těší, pane redaktore. Pojďte prosím se mnou, vůz čeká před nádražím.“']],
+  [['Josef','„Asi čtvrt hodiny, pane redaktore.“']],
+  [['Josef','„Už několik let, pane redaktore.“']],
+  [['Josef','„Malé horské město. V zimě tu bývá ticho a sníh se drží dlouho.“']]
  ]
 };
 const originalRoomScenes={
@@ -599,7 +599,14 @@ function showOriginalDialogue(panel,scene){
      button.setAttribute('aria-pressed',String(buttonIndex===index));
    });
    const response=(originalChoiceResponses[String(scene)]||[])[index]||[];
+   label.hidden=true;
+   choicesPanel.hidden=true;
    renderOriginalTurns(resultPanel,scene,[choices[index],...response,...after],'choice');
+   btn('Změnit odpověď',()=>{
+     label.hidden=false;
+     choicesPanel.hidden=false;
+     choicesPanel.scrollIntoView({block:'nearest'});
+   },resultPanel,true);
    if(persist){save();resultPanel.scrollIntoView({block:'nearest'});}
  }
  choices.forEach(([,line],index)=>{
